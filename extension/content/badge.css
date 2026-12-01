@@ -1,0 +1,50 @@
+/*
+ * Small, non-interactive badges. They make the reordering visible without
+ * changing Google's card layout or claiming that an offer is "safe".
+ */
+g-inner-card[data-vitrine-kind],
+.pla-unit[data-vitrine-kind] {
+  position: relative !important;
+}
+
+g-inner-card[data-vitrine-kind]::after,
+.pla-unit[data-vitrine-kind]::after {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  z-index: 5;
+  padding: 3px 6px;
+  border-radius: 999px;
+  color: #fff;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  pointer-events: none;
+  content: attr(data-vitrine-label);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+}
+
+g-inner-card[data-vitrine-kind="direct"]::after,
+.pla-unit[data-vitrine-kind="direct"]::after {
+  background: #176b4d;
+}
+
+g-inner-card[data-vitrine-kind="marketplace"]::after,
+.pla-unit[data-vitrine-kind="marketplace"]::after {
+  background: #8a4b00;
+}
+
+g-inner-card[data-vitrine-kind="direct"],
+.pla-unit[data-vitrine-kind="direct"] {
+  outline: 2px solid rgba(23, 107, 77, 0.65);
+  outline-offset: -2px;
+}
+
+g-inner-card[data-vitrine-kind="marketplace"],
+.pla-unit[data-vitrine-kind="marketplace"] {
+  outline: 2px solid rgba(138, 75, 0, 0.55);
+  outline-offset: -2px;
+}

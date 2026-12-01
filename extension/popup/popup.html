@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vitrine</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <img class="logo" src="../assets/icon-48.png" width="40" height="40" alt="" />
+        <div class="brand">
+          <h1>Vitrine</h1>
+          <p>Lojas que você prioriza, primeiro.</p>
+        </div>
+        <label class="switch" title="Ativar ou desativar a Vitrine">
+          <input id="enabled" type="checkbox" aria-label="Ativar Vitrine" />
+          <span class="slider" aria-hidden="true"></span>
+        </label>
+      </header>
+
+      <section class="status" id="status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <div>
+          <strong id="statusTitle">Carregando…</strong>
+          <p id="statusText">Lendo as configurações locais.</p>
+        </div>
+      </section>
+
+      <section class="panel mode-panel">
+        <h2>Como ordenar</h2>
+        <div class="segmented" role="radiogroup" aria-label="Modo de ordenação">
+          <label>
+            <input type="radio" name="mode" value="auto" />
+            <span>Priorizar</span>
+          </label>
+          <label>
+            <input type="radio" name="mode" value="original" />
+            <span>Ordem original</span>
+          </label>
+        </div>
+        <label class="checkline">
+          <input id="marketplaceLast" type="checkbox" />
+          <span>Deixar marketplaces depois das lojas diretas</span>
+        </label>
+        <p class="hint">
+          Um anúncio no Mercado Livre, Shopee ou Amazon Marketplace pode ser de
+          um vendedor terceiro. Por isso, o selo “Marketplace” não atesta o
+          vendedor; ele apenas mostra que a plataforma está na sua lista.
+        </p>
+      </section>
+
+      <section class="panel stores-panel">
+        <div class="section-head">
+          <div>
+            <h2>Lojas prioritárias</h2>
+            <p class="subtle" id="storeCount">0 lojas</p>
+          </div>
+          <button type="button" class="link-button" id="toggleAdd" aria-expanded="false">
+            + Adicionar
+          </button>
+        </div>
+
+        <details class="add-panel" id="addPanel">
+          <summary>Adicionar uma loja</summary>
+          <form id="addForm" autocomplete="off">
+            <div class="field">
+              <label for="newName">Nome exibido pelo Google</label>
+              <input id="newName" name="name" type="text" placeholder="Ex.: Gazin" required maxlength="80" />
+            </div>
+            <div class="field">
+              <label for="newType">Tipo</label>
+              <select id="newType" name="type">
+                <option value="retailer">Loja / varejista</option>
+                <option value="marketplace">Marketplace</option>
+                <option value="manufacturer">Fabricante</option>
+                <option value="other">Outra</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="newAliases">Apelidos <span class="optional">(opcional)</span></label>
+              <input id="newAliases" name="aliases" type="text" placeholder="magazine luiza, magazine voce" maxlength="240" />
+              <small>Separe por vírgulas. Ajuda quando o Google usa outro nome.</small>
+            </div>
+            <div class="field">
+              <label for="newDomains">Domínios <span class="optional">(opcional)</span></label>
+              <input id="newDomains" name="domains" type="text" placeholder="loja.com.br" maxlength="240" />
+              <small>Usados quando o Google exibe o domínio do lojista.</small>
+            </div>
+            <p class="form-error" id="addError" role="alert"></p>
+            <button type="submit" class="primary">Adicionar à lista</button>
+          </form>
+        </details>
+
+        <p class="empty" id="emptyState" hidden>
+          Nenhuma loja na lista. Adicione uma loja ou restaure os padrões.
+        </p>
+        <ol class="store-list" id="storeList"></ol>
+      </section>
+
+      <footer class="footer">
+        <div class="footer-actions">
+          <button type="button" class="ghost" id="openShopping">Abrir Google Shopping</button>
+          <button type="button" class="ghost danger" id="reset">Restaurar padrões</button>
+        </div>
+        <div class="footer-meta">
+          <span id="version">Vitrine 1.0.0</span>
+          <a href="https://github.com/bryanrafaelbueno/vitrine" target="_blank" rel="noreferrer">Código e limitações</a>
+        </div>
+        <p class="privacy">
+          Tudo fica salvo apenas neste Firefox. Sem conta, sem servidor e sem
+          coletar seus dados.
+        </p>
+      </footer>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <template id="storeTemplate">
+      <li class="store" draggable="true">
+        <div class="store-row">
+          <span class="drag" aria-hidden="true" title="Arraste para reordenar">⠿</span>
+          <label class="order-box" title="Prioridade">
+            <span class="sr-only">Prioridade</span>
+            <input class="order-input" type="number" min="1" inputmode="numeric" />
+          </label>
+          <div class="store-info">
+            <strong class="store-name"></strong>
+            <span class="type-pill"></span>
+          </div>
+          <div class="row-actions">
+            <button type="button" class="icon-button" data-act="up" title="Subir" aria-label="Subir">↑</button>
+            <button type="button" class="icon-button" data-act="down" title="Descer" aria-label="Descer">↓</button>
+            <button type="button" class="icon-button remove" data-act="remove" title="Remover" aria-label="Remover">×</button>
+          </div>
+        </div>
+        <details class="store-details">
+          <summary>Editar detalhes</summary>
+          <div class="edit-grid">
+            <div class="field">
+              <label>Nome</label>
+              <input class="edit-name" type="text" maxlength="80" />
+            </div>
+            <div class="field">
+              <label>Tipo</label>
+              <select class="edit-type">
+                <option value="retailer">Loja / varejista</option>
+                <option value="marketplace">Marketplace</option>
+                <option value="manufacturer">Fabricante</option>
+                <option value="other">Outra</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Apelidos</label>
+              <input class="edit-aliases" type="text" maxlength="240" />
+            </div>
+            <div class="field">
+              <label>Domínios</label>
+              <input class="edit-domains" type="text" maxlength="240" />
+            </div>
+          </div>
+        </details>
+        <p class="store-note"></p>
+      </li>
+    </template>
+
+    <script src="../shared/defaults.js"></script>
+    <script src="../shared/normalize.js"></script>
+    <script src="../shared/settings.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

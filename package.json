@@ -1,0 +1,26 @@
+{
+  "name": "vitrine",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Firefox extension that puts the Google Shopping stores you prioritize first.",
+  "license": "MIT",
+  "author": "Bryan Rafael Bueno Ribeiro",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bryanrafaelbueno/vitrine.git"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test tests/classify.test.js tests/ranking.test.js tests/extract.test.js",
+    "test:unit": "node --test tests/classify.test.js tests/ranking.test.js",
+    "lint": "web-ext lint --source-dir extension --warnings-as-errors",
+    "build": "node tools/build.mjs",
+    "e2e": "python tools/e2e.py"
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0",
+    "web-ext": "^9.2.0"
+  }
+}
