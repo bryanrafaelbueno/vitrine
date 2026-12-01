@@ -61,8 +61,10 @@ Shopping e deixa a janela aberta. Ele requer Python e Selenium:
 python -m pip install selenium
 ```
 
-O geckodriver já está em `tools/bin/` neste projeto. Em outra máquina, baixe a
-versão compatível em <https://github.com/mozilla/geckodriver/releases>.
+O geckodriver usado neste computador está em `tools/bin/` (o binário não é
+versionado). Em outra máquina, baixe a versão compatível em
+<https://github.com/mozilla/geckodriver/releases> e coloque em
+`tools/bin/geckodriver.exe`.
 
 ## 2. Instalação permanente (assinatura oficial)
 

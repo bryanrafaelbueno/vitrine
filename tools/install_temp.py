@@ -100,7 +100,7 @@ def main() -> int:
     opts.binary_location = r"C:\Program Files\Mozilla Firefox\firefox.exe"
     opts.add_argument("-profile")
     opts.add_argument(args.profile)
-    service = Service(str(GECKO), service_args=["--allow-system-access"])
+    service = Service(str(GECKO))
 
     driver = None
     try:

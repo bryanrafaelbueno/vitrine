@@ -185,8 +185,10 @@ python tools/install_temp.py
 
 `tools/install_temp.py` opens Firefox with the existing profile, loads the
 extension temporarily and leaves the browser open. It requires Python and
-Selenium (`python -m pip install selenium`), and the bundled geckodriver in
-`tools/bin/`.
+Selenium (`python -m pip install selenium`). Place
+[geckodriver](https://github.com/mozilla/geckodriver/releases) at
+`tools/bin/geckodriver.exe` (this local development folder has one; it is not
+committed because it is a platform binary).
 
 ### Persistent install (Mozilla-signed)
 
