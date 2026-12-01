@@ -20,7 +20,17 @@
 
 ## Download
 
-The ready-to-install package is on [GitHub Releases](https://github.com/bryanrafaelbueno/vitrine/releases):
+Vitrine was submitted to the official Firefox Add-ons store (AMO) as a
+**listed** extension on 01/12/2026. Mozilla review status:
+**Awaiting Review**. The public page will be:
+
+https://addons.mozilla.org/firefox/addon/vitrine/
+
+After approval, installation from that page is permanent and updates are
+handled by Firefox/AMO.
+
+Until then, the ready-to-install package is on
+[GitHub Releases](https://github.com/bryanrafaelbueno/vitrine/releases):
 
 - `vitrine-1.0.0.xpi` — unsigned build for temporary installation and for signing;
 - `vitrine-1.0.0.zip` — the same extension source package;
