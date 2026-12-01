@@ -153,12 +153,18 @@ Examples:
 
 ## Screenshots
 
-| Google Shopping after reordering | Popup |
+| Store page | Settings |
 |---|---|
-| ![Google Shopping results with prioritized stores](./docs/screenshot-shopping.png) | ![Vitrine popup](./docs/screenshot-popup.png) |
+| ![Vitrine store artwork](./docs/amo-page-1.png) | ![Vitrine settings artwork](./docs/amo-page-2.png) |
 
-The screenshots were captured on Firefox 161 with Google Shopping in
-Portuguese (Brazil), in December 2026.
+| Priority rules |
+|---|
+| ![Vitrine direct, marketplace and unknown stores](./docs/amo-page-3.png) |
+
+These are the 2400×1800 marketing panels submitted to the Firefox Add-ons
+listing. They combine the real Google Shopping page and the real Vitrine popup
+with original artwork and typography. A clean, chromeless capture of the
+Shopping page is kept at `docs/screenshot-shopping.png`.
 
 ---
 

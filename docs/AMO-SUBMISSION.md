@@ -26,7 +26,15 @@ https://addons.mozilla.org/en-US/developers/addon/vitrine/
 - **Homepage:** https://github.com/bryanrafaelbueno/vitrine
 - **Política de privacidade:** `docs/PRIVACY.md`
 - **Tags:** google, search, shopping
-- **Ícone e screenshots:** enviados pela página de edição do produto
+- **Ícone:** `extension/assets/icon-128.png`
+- **Imagens promocionais (2400×1800):**
+  - `docs/amo-page-1.png` — hero "Lojas que você prioriza, primeiro."
+  - `docs/amo-page-2.png` — popup real e recursos
+  - `docs/amo-page-3.png` — direto, marketplace e desconhecido
+
+As imagens promocionais foram redesenhadas para substituir a captura de
+CAPTCHA que havia sido enviada por engano. A página da AMO usa os três painéis,
+sem prints de verificação, IP ou dados de conta.
 
 ## Revisão
 
