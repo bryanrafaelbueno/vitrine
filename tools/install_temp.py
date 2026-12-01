@@ -114,26 +114,29 @@ def main() -> int:
         log(f"extensão carregada temporariamente: {addon_id}")
 
         driver.get(args.url)
-        deadline = time.time() + 35
         badges = 0
-        while time.time() < deadline:
-            try:
-                badges = int(
-                    driver.execute_script(
-                        "return document.querySelectorAll('[data-vitrine-kind]').length;"
+        if "google." in args.url:
+            deadline = time.time() + 35
+            while time.time() < deadline:
+                try:
+                    badges = int(
+                        driver.execute_script(
+                            "return document.querySelectorAll('[data-vitrine-kind]').length;"
+                        )
+                        or 0
                     )
-                    or 0
-                )
-            except Exception:
-                badges = 0
-            if badges:
-                break
-            time.sleep(1)
+                except Exception:
+                    badges = 0
+                if badges:
+                    break
+                time.sleep(1)
 
-        if badges:
-            log(f"Google Shopping detectado; {badges} cartões priorizados visíveis.")
+            if badges:
+                log(f"Google Shopping detectado; {badges} cartões priorizados visíveis.")
+            else:
+                log("Google Shopping abriu, mas nenhum selo apareceu ainda. Verifique a página.")
         else:
-            log("Google Shopping abriu, mas nenhum selo apareceu ainda. Verifique a página.")
+            log("Firefox aberto; a extensão está carregada temporariamente.")
         log("Firefox deixado aberto. Feche a janela para encerrar esta sessão temporária.")
 
         started = time.time()
